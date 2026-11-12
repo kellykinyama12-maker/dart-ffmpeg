@@ -45,3 +45,6 @@
   analysis windows (Princen–Bradley / TDAC verified), and AAC inverse-quant
   (`aacDequant`) / scalefactor-gain (`aacScaleGain`) helpers. The transform
   foundation for AAC-LC (and MP3) decoding.
+- **Audio transcode** (`tool/transcode`): decode → resample / channel-mix →
+  encode, pure Dart, between WAV and FLAC (`transcodeAudio` / `decodeAudio` /
+  `encodeAudio`). The re-encoding counterpart to transmux.

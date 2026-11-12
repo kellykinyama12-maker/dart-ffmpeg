@@ -43,6 +43,7 @@ export 'src/convert/audio.dart';
 // ── Tools ──
 export 'src/probe/probe.dart';
 export 'src/tool/transmux.dart';
+export 'src/tool/transcode.dart';
 
 /// Package version.
 const String dartFfmpegVersion = '0.0.1';
