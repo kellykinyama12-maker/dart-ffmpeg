@@ -1,0 +1,21 @@
+name: dart_ffmpeg
+description: >-
+  A pure-Dart media toolkit covering the FFmpeg-equivalent operations that are
+  practical without native code: container mux/demux, probe, transmux, pixel
+  and audio conversion, and pure-Dart audio codecs. Compute-heavy video codecs
+  are delegated to a pluggable native codec seam. No FFmpeg.
+version: 0.0.1
+publish_to: none
+topics:
+  - ffmpeg
+  - mux
+  - demux
+  - transmux
+  - codec
+
+environment:
+  sdk: ^3.13.4
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6

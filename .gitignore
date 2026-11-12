@@ -1,0 +1,14 @@
+# https://dart.dev/tools/private-files
+.dart_tool/
+.packages
+build/
+doc/api/
+
+# Library package: lock file is not committed
+pubspec.lock
+
+# Editor / OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

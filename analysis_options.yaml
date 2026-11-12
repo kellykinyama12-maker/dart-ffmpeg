@@ -1,0 +1,7 @@
+include: package:lints/recommended.yaml
+
+linter:
+  rules:
+    # Public named constructor params that back private fields are pervasive
+    # here (e.g. `Mp4File({required Uint8List data}) : _data = data`).
+    prefer_initializing_formals: false
