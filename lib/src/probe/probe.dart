@@ -12,6 +12,7 @@ import '../io/byte_reader.dart';
 import '../codec/flac.dart';
 import '../format/elementary.dart';
 import '../format/matroska.dart';
+import '../format/mp3.dart';
 import '../format/mp4.dart';
 import '../format/media.dart';
 import '../format/mpegts.dart';
@@ -89,6 +90,7 @@ final List<FormatProber> _probers = [
   FormatProber('flac', _detectFlac, _probeFlac),
   FormatProber('ogg', _detectOgg, _probeOgg),
   FormatProber('aac', _detectAdts, _probeAdts),
+  FormatProber('mp3', _detectMp3, _probeMp3),
   FormatProber('h264', _detectAnnexb, _probeAnnexb),
 ];
 
@@ -288,7 +290,7 @@ bool _detectOgg(Uint8List b) =>
 
 ProbeResult _probeOgg(Uint8List bytes) => _streamProbe('ogg', readOgg(bytes));
 
-// ── Raw elementary-stream probers (ADTS / Annex-B) ──
+// ── Raw elementary-stream probers (ADTS / MP3 / Annex-B) ──
 
 bool _detectAdts(Uint8List b) => b.length >= 2 && b[0] == 0xFF && (b[1] & 0xF6) == 0xF0;
 
@@ -296,6 +298,11 @@ ProbeResult _probeAdts(Uint8List bytes) {
   final media = readAdtsStream(bytes);
   return _streamProbe('aac', media);
 }
+
+bool _detectMp3(Uint8List b) =>
+    b.length >= 2 && b[0] == 0xFF && (b[1] & 0xE0) == 0xE0 && (b[1] & 0x06) != 0x00;
+
+ProbeResult _probeMp3(Uint8List bytes) => _streamProbe('mp3', readMp3Stream(bytes));
 
 bool _detectAnnexb(Uint8List b) =>
     b.length >= 4 &&

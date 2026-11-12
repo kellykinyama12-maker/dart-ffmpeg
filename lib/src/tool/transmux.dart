@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import '../format/elementary.dart';
 import '../format/media.dart';
 import '../format/matroska.dart';
+import '../format/mp3.dart';
 import '../format/mp4.dart';
 import '../format/mpegts.dart';
 import '../format/ogg.dart';
@@ -33,6 +34,10 @@ MediaFile demux(Uint8List input) {
   if (input.length >= 2 && input[0] == 0xFF && (input[1] & 0xF6) == 0xF0) {
     return readAdtsStream(input);
   }
+  if (input.length >= 2 &&
+      input[0] == 0xFF && (input[1] & 0xE0) == 0xE0 && (input[1] & 0x06) != 0x00) {
+    return readMp3Stream(input);
+  }
   if (input.length >= 4 &&
       input[0] == 0 && input[1] == 0 && (input[2] == 1 || (input[2] == 0 && input[3] == 1))) {
     return readAnnexbStream(input);
@@ -54,6 +59,8 @@ Uint8List mux(MediaFile media, String format) {
       return writeOgg(media);
     case 'aac':
       return writeAdtsStream(media);
+    case 'mp3':
+      return writeMp3Stream(media);
     case 'h264':
       return writeAnnexbStream(media);
     default:

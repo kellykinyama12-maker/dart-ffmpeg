@@ -48,3 +48,9 @@
 - **Audio transcode** (`tool/transcode`): decode → resample / channel-mix →
   encode, pure Dart, between WAV and FLAC (`transcodeAudio` / `decodeAudio` /
   `encodeAudio`). The re-encoding counterpart to transmux.
+- **Video transcode seam** (`codec/video_seam`): `VideoDecoderBackend` /
+  `VideoEncoderBackend` interfaces for a pluggable native codec provider, plus
+  `transcodeVideoTrack` piping a track decode → encode through the neutral model.
+- **MP3 framing** (`format/mp3`): MPEG-1/2/2.5 Layer III header parse + frame
+  demux/mux (`readMp3Stream`/`writeMp3Stream`), ID3v2 skip. Transmux and
+  `probe()` now cover `mp3` (9 formats total). (PCM decode is out of scope.)

@@ -26,6 +26,7 @@ export 'src/format/mpegts.dart';
 export 'src/format/matroska.dart';
 export 'src/format/elementary.dart';
 export 'src/format/ogg.dart';
+export 'src/format/mp3.dart';
 export 'src/format/media.dart';
 
 // ── Bitstream ──
@@ -35,6 +36,7 @@ export 'src/bitstream/adts.dart';
 // ── Audio codecs ──
 export 'src/codec/flac.dart';
 export 'src/codec/mdct.dart';
+export 'src/codec/video_seam.dart';
 
 // ── Conversion (swscale / swresample subset) ──
 export 'src/convert/pixel.dart';
